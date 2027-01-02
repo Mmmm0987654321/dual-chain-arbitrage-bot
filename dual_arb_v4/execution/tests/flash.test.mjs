@@ -4,7 +4,8 @@ import {ceilDiv,premiumUnits,loanSizeCandidates,validateRoundTrip,pickMaxNet} fr
 import {kaminoFeeUnits} from '../flash/kamino.mjs';
 test('premium rounds up',()=>{
   assert.equal(premiumUnits(1000001n,5),501n);
-  assert.equal(kaminoFeeUnits(1_000_000n,11529215046068n),11n);
+  assert.equal(kaminoFeeUnits(1_000_000n,11529215046068n),10n);
+  assert.equal(kaminoFeeUnits(1_000_001n,11529215046068n),11n);
   assert.throws(()=>premiumUnits(-1n,5));
 });
 test('loan never exceeds 80 percent of liquidity',()=>{

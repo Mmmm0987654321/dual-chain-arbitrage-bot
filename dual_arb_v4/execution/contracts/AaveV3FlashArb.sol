@@ -17,6 +17,7 @@ contract AaveV3FlashArb {
   uint256 public immutable maxBorrowUnits;
   mapping(address=>bool) public allowedTokens;
   bool private running;
+  uint256 private callbackPremium;
   error Unauthorized(); error Unsafe(); error NotProfitable();
   event TokenPermission(address indexed token,bool allowed);
   event FlashTrade(address indexed token,uint256 borrowed,uint256 premium,uint256 profit);
@@ -61,7 +62,8 @@ contract AaveV3FlashArb {
     uint256 profit=afterBalance-initial;
     _transfer(baseToken,owner,profit);
     if(IERC20Loan(baseToken).balanceOf(address(this))!=initial)revert Unsafe();
-    emit FlashTrade(token,amount,0,profit);
+    emit FlashTrade(token,amount,callbackPremium,profit);
+    callbackPremium=0;
   }
   function executeOperation(address asset,uint256 amount,uint256 premium,address initiator,bytes calldata params)
       external returns(bool){
@@ -85,6 +87,7 @@ contract AaveV3FlashArb {
     IV2RouterLoan(p.sellRouter).swapExactTokensForTokens(received,p.minBaseOut,path,address(this),p.deadline);
     _approve(p.token,p.sellRouter,0);
     uint256 owed=amount+premium;
+    callbackPremium=premium;
     if(IERC20Loan(baseToken).balanceOf(address(this))<beforeBase+owed+p.minProfit)revert NotProfitable();
     _approve(baseToken,pool,owed);
     return true;
