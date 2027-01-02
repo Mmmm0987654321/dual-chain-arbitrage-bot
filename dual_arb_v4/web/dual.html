@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#081321"/><title>Dual-Chain Spot Arb Intelligence</title>
+<link rel="stylesheet" href="/assets/dual.css"/></head>
+<body><main class="shell">
+<header class="top"><div class="brand"><span class="logo">◇</span><div><h1>Arb Intelligence <small>V4</small></h1><p>Solana + BNB Chain • spot DEX scanner + separate execution preview</p></div></div><span class="state">PAPER MODE • LIVE OFF</span></header>
+<section class="hero"><div><p class="eyebrow">INDEPENDENT CHAIN BUDGETS</p><h2>$50 Solana <em>+</em> $50 BNB Chain</h2><p>No CEX. No perps. No cross-chain bridging. Compare actual token contracts and same-chain pools.</p></div><div class="funds"><div><small>Total paper capital</small><strong>$100</strong></div><div><small>Max model per trade</small><strong>$45</strong></div></div></section>
+<div class="notice">Price gap ≠ executable profit. DEX Screener prices are indicative; reserve curves and tax checks are estimates. Real trades require the separate V4 CLI runner, fresh simulation, explicit approval and audited contract; dashboard cannot move funds.</div>
+<nav class="tabs" aria-label="Select chain"><button type="button" class="active" data-chain="solana">◉ Solana</button><button type="button" data-chain="bsc">⬡ BNB Chain</button></nav>
+<section class="stats"><div class="stat"><label>Scanner</label><strong id="scan-status">Waiting</strong><small id="last-scan">—</small></div><div class="stat"><label>Pools sampled</label><strong id="pools-count">—</strong><small>Current chain only</small></div><div class="stat"><label>Price differences</label><strong id="opps-count">—</strong><small>Unverified until checked</small></div><div class="stat"><label>Budget</label><strong>$50.00</strong><small>Per chain; paper only</small></div></section>
+<section class="toolbar"><div><h3 id="chain-title">Solana DEX markets</h3><p>Read-only scanner • automatically refreshes</p></div><div class="actions"><button id="scan-now">Scan now</button><button id="pause" class="secondary">Pause</button></div></section>
+<section class="card"><div class="section-title"><h3>Top observed gaps</h3><span id="data-label">Same-chain, same-mint pools</span></div>
+<div class="table-scroller"><table><thead><tr><th>Token / pair</th><th>Buy on</th><th>Sell on</th><th>Gap</th><th>Liquidity (min)</th><th>Trade model</th><th>Risk status</th></tr></thead><tbody id="rows"><tr><td colspan="7">Waiting for market data…</td></tr></tbody></table></div>
+<p class="fine">Snapshot orderbook-less pool prices can be stale. No transfer-to-another-DEX step is needed within the same chain. Same token address must match on both sides.</p></section>
+<section class="split"><div class="card"><div class="section-title"><h3>DEX route comparison</h3><span>Sampled pairs only</span></div><div class="table-scroller"><table><thead><tr><th>DEX route</th><th>Signals</th><th>Max display gap</th></tr></thead><tbody id="dex-stats"><tr><td colspan="3">Awaiting scan…</td></tr></tbody></table></div></div>
+<div class="card"><h3>Security & tax checks</h3><p class="muted">BNB: GoPlus honeypot, buy/sell tax, blacklist, modifiable-tax signals. Solana: Jupiter verified, SPL program and mint/freeze controls.</p><div id="security-box" class="security-box">Unknown security data is always flagged, not treated as safe.</div><p class="fine">BNB token contract address can be the same on two BNB DEXs; it is NOT the same address as a Solana token mint.</p></div></section>
+<section class="split"><div class="card"><h3>Trade profit calculator</h3><p class="muted">Illustrative 50:50 constant-product pools; NOT a live quote.</p>
+<form id="calc" class="form-grid">
+<label>Capital, USD<input name="spend_usd" type="number" min="1" max="45" step="1" value="10" required></label>
+<label>Buy price, USD<input name="buy_price_usd" type="number" min="0.00000001" step="any" value="1" required></label>
+<label>Sell price, USD<input name="sell_price_usd" type="number" min="0.00000001" step="any" value="1.03" required></label>
+<label>Buy pool liquidity, USD<input name="buy_liquidity_usd" type="number" min="1" value="20000" required></label>
+<label>Sell pool liquidity, USD<input name="sell_liquidity_usd" type="number" min="1" value="20000" required></label>
+<label>DEX fee per swap, bps<input name="fee_bps" type="number" min="0" max="2000" value="30" required></label>
+<label>Buy token tax, %<input name="buy_tax_pct" type="number" min="0" max="99" step="0.1" value="0" required></label>
+<label>Sell token tax, %<input name="sell_tax_pct" type="number" min="0" max="99" step="0.1" value="0" required></label>
+<label>Network buffer, USD<input name="network_usd" type="number" min="0" step="0.01" value="0.12" required></label>
+<button type="submit" class="main-button">Calculate estimated net</button></form><div id="calc-result" class="result">Enter pool values to simulate.</div></div>
+<div class="card"><h3>BNB filters & custom tokens</h3><p class="muted">These filters apply to BNB only; Solana full filter dashboard remains available below.</p><form id="bsc-filters" class="form-grid">
+<label>Min liquidity, USD<input name="min_liq_usd" type="number" min="0" value="1500" required></label>
+<label>Min 24h volume, USD<input name="min_volume_usd" type="number" min="0" value="500" required></label>
+<label>Minimum display gap, %<input name="min_gap_pct" type="number" min="0" step="0.1" value="0.1" required></label>
+<label>Max token tax per side, %<input name="max_token_tax_pct" type="number" min="0" max="25" step="0.5" value="2" required></label>
+<label>Max trade / min pool liquidity, %<input name="max_pool_fraction_pct" type="number" min="0.1" max="10" step="0.1" value="3" required></label>
+<button type="submit" class="main-button">Save BNB filters</button></form>
+<form id="bsc-watch" class="watch"><label>Add BNB token contract (0x + 40 hex)<input id="bsc-address" placeholder="0x..." minlength="42" maxlength="42" required/></label><button>Add token</button></form><a href="/solana">Open detailed Solana dashboard</a></div></section>
+<section class="card"><div class="section-title"><h3>Execution engine status</h3><span>Read only • no wallet controls</span></div>
+<p class="muted">The separate Node runner can prepare atomic swaps. It is not remotely startable from this dashboard. Mainnet execution requires explicit CLI consent, configured dedicated wallets, an independently audited BNB contract and successful live simulations.</p>
+<div id="exec-status" class="security-box">Runner not started yet.</div><div id="exec-events" class="logs">No live trade records. Synthetic demo is in execution/demo/.</div></section>
+<section class="card"><h3>Scanner log & system health</h3><div class="auth"><label>Dashboard access token (if configured)<input id="access-key" type="password" placeholder="Stored in this browser tab only"/></label><button id="save-key">Use token</button></div><div id="health" class="logs">Waiting for backend connection…</div></section>
+<footer>Arb Intelligence V4 • Unverified research build • Do not deposit funds into or share seed phrases with any scanner.</footer>
+</main><script src="/assets/dual.js" defer></script></body></html>

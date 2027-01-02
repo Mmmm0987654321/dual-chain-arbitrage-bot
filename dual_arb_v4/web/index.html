@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080e18">
+  <meta name="description" content="Solana DEX liquidity, mint matching, arbitrage research and paper-only trading dashboard. No live trades.">
+  <title>Arb Intelligence | Paper Trading Lab</title>
+  <link href="/assets/style.css" rel="stylesheet">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">◈</div><div><strong>ARB INTELLIGENCE</strong><small>SOLANA RESEARCH LAB</small></div></div>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav id="nav">
+      <button class="nav-link active" data-target="overview"><span>▣</span> Overview</button>
+      <button class="nav-link" data-target="opportunities"><span>↗</span> Opportunities</button>
+      <button class="nav-link" data-target="pools"><span>◉</span> Pool explorer</button>
+      <button class="nav-link" data-target="screening"><span>⌕</span> Intelligent filters</button>
+      <button class="nav-link" data-target="simulator"><span>∿</span> AMM simulator</button>
+      <button class="nav-link" data-target="history"><span>▥</span> Paper history</button>
+      <button class="nav-link" data-target="settings"><span>⚙</span> Settings & tokens</button>
+    </nav>
+    <div class="sidebar-foot"><span class="status-dot"></span> <strong>PAPER MODE</strong><small>No wallet · No real transactions</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">SOLANA / MULTI-TOKEN / VERSION 2.0</div><h1 id="page-title">Overview</h1></div><div class="header-right"><div class="connection" id="connection">Connecting...</div><button id="scan-now" class="btn primary">↻ Scan now</button></div></header>
+    <div class="notice">⚑ Research and simulation only. A displayed pool-price gap is <strong>not</strong> an executable profit. No wallet signing or transactions are implemented.</div>
+    <section class="view visible" id="overview">
+      <div class="section-title"><div><h2>System pulse</h2><p>Live market discovery · Strict mint matching · Conservative quote checks</p></div><button id="pause-btn" class="btn ghost">Pause scanner</button></div>
+      <div class="stat-grid">
+        <article class="stat"><span class="stat-label">Paper balance</span><strong id="balance">—</strong><small>Virtual USD only</small></article>
+        <article class="stat"><span class="stat-label">Paper P&amp;L</span><strong id="pnl">—</strong><small id="fill-count">No simulated fills</small></article>
+        <article class="stat"><span class="stat-label">DEX pools indexed</span><strong id="pool-count">—</strong><small>Multiple Jupiter-discovered tokens</small></article>
+        <article class="stat"><span class="stat-label">Candidate spreads</span><strong id="opp-count">—</strong><small id="quote-count">— quote-backed</small></article>
+      </div>
+      <div class="two-col">
+        <article class="panel"><div class="panel-top"><div><h3>Scanner health</h3><p>Latest market-data cycle</p></div><span class="chip" id="engine-state">INITIALIZING</span></div><div class="detail-list" id="scanner-details"><p class="muted">Waiting for first scan...</p></div></article>
+        <article class="panel"><div class="panel-top"><div><h3>Opportunity quality</h3><p>Indicators vs verified pool quotes</p></div></div><div class="quality"><div><span class="swatch gray"></span>Indicative spread</div><strong id="quality-indicative">—</strong></div><div class="quality"><div><span class="swatch blue"></span>Eligible for checks</div><strong id="quality-eligible">—</strong></div><div class="quality"><div><span class="swatch green"></span>Quote-backed (paper)</div><strong id="quality-verified">—</strong></div><p class="footnote">Uses Jupiter Tokens V2 for verification, audit flags and market cap. Two exact pool quotes needed for paper fills; otherwise model-only.</p></article>
+      </div>
+      <article class="panel"><div class="panel-top"><div><h3>Top detected spreads</h3><p>Snapshot quotes are informational; no verified execution unless labeled.</p></div><button class="btn small" data-goto="opportunities">View all ↗</button></div><div class="table-wrap"><table><thead><tr><th>Token</th><th>Buy pool</th><th>Sell pool</th><th>Shown gap</th><th>Liquidity floor</th><th>Verification</th></tr></thead><tbody id="top-opportunities"><tr><td colspan="6" class="empty">Scanning...</td></tr></tbody></table></div></article>
+    </section>
+    <section class="view" id="opportunities"><div class="section-title"><div><h2>Arbitrage opportunities</h2><p>Buy on one pool, sell on another. Same token mint and quote mint required. $10–$100 size modelling is indicative only.</p></div><label class="filter">Show <select id="opp-filter"><option value="all">All spreads</option><option value="eligible">Risk-filtered</option><option value="backed">Quote-backed</option><option value="unverified">Risk flagged</option></select></label></div><article class="panel"><div class="table-wrap"><table><thead><tr><th>Token / Cap</th><th>Buy DEX + pool</th><th>Sell DEX + pool</th><th>Buy / Sell</th><th>Spread</th><th>Liquidity</th><th>Risk</th><th>Model / Paper</th><th>Link</th></tr></thead><tbody id="opportunity-rows"><tr><td colspan="9" class="empty">Scanning...</td></tr></tbody></table></div></article><div class="notice low">Important: identical full mint addresses prove token identity, not profit. Different pool addresses are normal. Same-DEX pools can also show a gap. More exact source and destination pool verification is essential.</div></section>
+    <section class="view" id="pools"><div class="section-title"><div><h2>Pool explorer</h2><p>Market snapshots obtained from DEX Screener for multiple tokens, ranked by USD liquidity.</p></div><label class="filter">Search <input id="pool-search" placeholder="Token, DEX, address" autocomplete="off"></label></div><article class="panel"><div class="table-wrap"><table><thead><tr><th>Token</th><th>DEX</th><th>Token price</th><th>USD liquidity</th><th>24h volume</th><th>Pool address</th><th>Open</th></tr></thead><tbody id="pool-rows"><tr><td colspan="7" class="empty">Scanning...</td></tr></tbody></table></div></article></section>
+
+    <section class="view" id="screening">
+      <div class="section-title"><div><h2>Multi-token intelligence</h2><p>Auto-discover Jupiter top-traded, trending or organic tokens. Research-only, risk checks fail closed.</p></div></div>
+      <div class="two-col">
+      <article class="panel"><h3>Advanced scanner filters</h3>
+      <form id="filters-form" class="form-grid compact">
+        <label class="wide"><input type="checkbox" name="auto_discover_tokens" checked> Auto discover tokens</label>
+        <label>Token universe<select name="discovery_category"><option value="toptraded">Most traded 1h</option><option value="toptrending">Trending 1h</option><option value="toporganicscore">Best organic score</option></select></label>
+        <label>Max auto tokens<input name="max_auto_tokens" type="number" min="0" max="80"></label>
+        <label>Min pool liquidity $<input name="min_pool_liquidity_usd" type="number" step="any" min="0"></label>
+        <label>Max pool liquidity $<input name="max_pool_liquidity_usd" type="number" step="any" min="1"></label>
+        <label>Min 24h pool volume $<input name="min_pool_volume_h24_usd" type="number" step="any" min="0"></label>
+        <label>Min 24h swap count<input name="min_24h_swaps" type="number" min="0"></label>
+        <label>Min token market cap $<input name="min_market_cap_usd" type="number" step="any" min="0"></label>
+        <label>Max token market cap $<input name="max_market_cap_usd" type="number" step="any" min="1"></label>
+        <label>Max FDV $<input name="max_fdv_usd" type="number" step="any" min="1"></label>
+        <label>Minimum organic score (0–100)<input name="min_organic_score" type="number" step="any" min="0" max="100"></label>
+        <label>Max top holder concentration %<input name="max_top_holder_pct" type="number" step="any" min="0" max="100"></label>
+        <label>Min pool age hours<input name="min_pool_age_hours" type="number" step="any" min="0"></label>
+        <label>Min price gap %<input name="min_spread_pct" type="number" step="any" min="0"></label>
+        <label>Max price gap %<input name="max_spread_pct" type="number" step="any" min="0.01"></label>
+        <label>Swap-fee buffer bps / leg<input name="fee_buffer_bps_per_leg" type="number" min="0" max="1000"></label>
+        <label>Max spend as share of pool (0–0.20)<input name="max_trade_fraction" type="number" step="0.001" min="0.001" max="0.2"></label>
+        <label>Min quote-backed profit $<input name="min_net_profit_usd" type="number" step="0.01" min="0"></label>
+        <button class="btn primary wide" type="submit">Save filters &amp; rescan</button>
+      </form>
+      <p class="footnote">By design: only verified tokens with sufficiently strong audit/organic signals pass eligibility. Unknown tax or Token-2022 features are blocked. This is not a contract audit and does not guarantee safety.</p>
+      </article>
+      <article class="panel"><h3>Discovered token intelligence</h3><p class="footnote">Market cap, FDV, status and organic activity sourced from Jupiter Tokens V2. Missing data means unknown.</p><div class="table-wrap"><table><thead><tr><th>Token</th><th>Market cap</th><th>FDV</th><th>Organic</th><th>Audit</th></tr></thead><tbody id="intel-rows"><tr><td colspan="5" class="empty">Waiting for data</td></tr></tbody></table></div></article>
+      </div>
+      <article class="panel"><div class="panel-top"><div><h3>Where are spreads appearing?</h3><p>DEX pair ranking from this scanner's current Solana sample. NOT a ranking of net-realized profit or other chains.</p></div></div><div class="table-wrap"><table><thead><tr><th>DEX pair</th><th>Indicative opportunities</th><th>Largest shown gap</th><th>Unblocked candidates</th><th>Best CPMM model net</th></tr></thead><tbody id="dex-stats"><tr><td colspan="5" class="empty">Scan market first</td></tr></tbody></table></div></article>
+    </section>
+    <section class="view" id="simulator"><div class="section-title"><div><h2>AMM liquidity simulator</h2><p>See why a 75% apparent crash in a $25 pool cannot absorb a $1,000 purchase at the crashed price.</p></div></div><div class="two-col"><article class="panel"><form id="amm-form" class="form-grid"><label>Pool liquidity (USD)<input name="pool_liquidity_usd" type="number" step="any" min="0.01" value="25.51" required></label><label>Starting token price (USD)<input name="token_price_usd" type="number" step="any" min="0.00000001" value="0.297" required></label><label>Price crash (%)<input name="crash_pct" type="number" step="any" min="0" max="99.99" value="75" required></label><label>Buy amount (USD)<input name="spend_usd" type="number" step="any" min="0.01" value="1000" required></label><label>Large-pool price (USD)<input name="target_price_usd" type="number" step="any" min="0.00000001" value="0.2315" required></label><label>Modelled buy fee (bps)<input name="fee_bps" type="number" min="0" max="9999" value="30" required></label><button class="btn primary wide" type="submit">Calculate price impact ↗</button></form></article><article class="panel"><h3>Illustrative simulation output</h3><div id="amm-results" class="model-out"><p class="muted">Select calculate to run the model.</p></div></article></div><div class="notice low">This is an educational constant-product 50/50 AMM model, NOT an actual Raydium CLMM / Orca Whirlpool / Meteora DLMM quote. It excludes the cost of causing the crash, real exit slippage and other execution costs.</div></section>
+    <section class="view" id="history"><div class="section-title"><div><h2>Paper trade ledger</h2><p>Hypothetical round trips from two exact-pool Jupiter quotes. Not blockchain trades.</p></div><button id="export-fills" class="btn">↓ Export CSV</button></div><article class="panel"><div class="table-wrap"><table><thead><tr><th>UTC time</th><th>Token</th><th>Paper size</th><th>Estimated P&amp;L</th><th>Buy pool</th><th>Sell pool</th></tr></thead><tbody id="paper-rows"><tr><td colspan="6" class="empty">No simulated fills</td></tr></tbody></table></div></article><article class="panel"><div class="panel-top"><h3>Scanner alerts</h3></div><div id="alerts-list" class="alerts-list"><p class="muted">No alerts</p></div></article></section>
+    <section class="view" id="settings"><div class="section-title"><div><h2>Project configuration</h2><p>Jupiter token discovery works without a wallet. Exact-pool read-only order validation is optional and strict.</p></div></div><div class="two-col"><article class="panel"><h3>Watched token mints</h3><div id="tokens-list" class="tokens-list"></div><form id="token-form" class="form-grid compact"><label>Symbol<input name="symbol" placeholder="TOKEN" maxlength="20" required></label><label>Decimals<input name="decimals" type="number" min="0" max="18" value="6" required></label><label class="wide">Complete Solana mint address<input name="mint" placeholder="Full Base58 mint address" required></label><button type="submit" class="btn primary wide">Add to watchlist</button></form><p class="footnote">Unknown tokens: supply verified decimals. User-supplied metadata is not on-chain verified.</p></article><article class="panel"><h3>Network &amp; quote settings</h3><div class="detail-list" id="config-details">Loading...</div><label>Cloud dashboard access token<input type="password" id="dashboard-token" placeholder="If configured in .env"></label><button id="save-auth" class="btn">Save access token (this browser tab)</button><p class="footnote">Never paste private keys, wallet seed phrases, or RPC credentials here. The access token is kept in session storage, not in URLs.</p></article></div><article class="panel"><h3>Security limits</h3><p>✅ No wallet or live execution · ✅ Full mint matching · ✅ Liquidity caps · ✅ Price gap != profit · ✅ Quote pool-address matching · ✅ Paper ledger · ✅ 5 minute per-route cooldown · ✅ No signing secrets · ✅ Optional dashboard access token</p><p class="footnote">This scanner is not independently security-audited. Do not use its simulated P&amp;L as a trading guarantee, and do not expose an unauthenticated local instance publicly.</p></article></section>
+    <footer>ARB INTELLIGENCE · PAPER SIMULATION · DATA FROM DEX SCREENER / OPTIONAL JUPITER · UTC TIMES</footer>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

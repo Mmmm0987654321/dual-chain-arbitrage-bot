@@ -60,3 +60,12 @@ Open `http://127.0.0.1:8000` locally. For the Node.js offline demo and execution
 - Keep execution in preview/simulation mode until all independent reviews and chain-specific tests pass.
 
 This software is for engineering and research. It is not investment advice and does not promise profit. Automated crypto trading can result in total loss of funds.
+
+
+## Flash-loan branchless integration (research update)
+The unpacked source in `dual_arb_v4/` is now the editable project. The root V4 ZIP is the historical release snapshot (NOT the updated source). Source changes to `main` are intentionally not deployed to any wallet or blockchain.
+- Enable `FLASH_LOAN_MODE=ON` for two-chain flash-loan PREVIEW. Default remains PREVIEW.
+- BNB: `dual_arb_v4/execution/contracts/AaveV3FlashArb.sol` plus `flash/aave-bnb.mjs`. Requires a separately **audited and deployed** receiver, verified pool/aToken/router/token allowlist and pre-trade simulation.
+- Solana: `flash/kamino.mjs` composes Kamino reserve borrow and repay around the existing Jupiter swap instructions, inside one v0 transaction, with fee and liquidity checks.
+- No mainnet trade or real profit is verified. No paid deployment or approvals were performed. Live mode requires independent security audit and explicit local opt-ins.
+- Read `dual_arb_v4/docs/FLASH_LOAN_SETUP.md` before any testing.

@@ -1,0 +1,2 @@
+OFFLINE SYNTHETIC EXAMPLE ONLY — no live token prices or swaps. The mainnet execution
+modules are source code prototypes, not deployed, security audited, or tested on-chain.

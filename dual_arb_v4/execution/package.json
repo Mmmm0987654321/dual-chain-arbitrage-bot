@@ -1,0 +1,24 @@
+{
+  "name": "dual-chain-arb-v4-execution",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node demo/demo.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "watch": "node runner.mjs",
+    "check": "node --check runner.mjs && node --check solana.mjs && node --check bnb.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0",
+    "bs58": "^6.0.0",
+    "dotenv": "^16.4.0",
+    "viem": "^2.37.13",
+    "@kamino-finance/klend-sdk": "14.2.1",
+    "@solana/kit": "8.7.0",
+    "decimal.js": "^10.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
