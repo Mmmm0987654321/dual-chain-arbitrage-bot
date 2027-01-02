@@ -1,3 +1,7 @@
+## Latest V5 source (flash-loan preview)
+
+[Download complete updated V5 ZIP](./Dual_Chain_Arb_V5_Flash_Loan_Source_Unverified.zip) — includes both Solana Kamino and BNB Aave flash-loan prototypes, conservative loan sizing and tests. **Not audited, deployed, or verified on mainnet.** The V4 ZIP below is an archive.
+
 # Dual Chain Arbitrage Bot — V4
 
 **Standalone Solana + BNB Chain spot DEX arbitrage research project.** This repository is separate and is not merged into HyperTrade, Original4, or any other project.
